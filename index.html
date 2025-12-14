@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>index網頁程式</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts (VT323 - 像素風格字體) -->
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+    <!-- 引入 Font Awesome 圖標 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'VT323', monospace;
+            background-color: #2b213a;
+            background-image: 
+                linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%),
+                linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            background-size: 100% 2px, 3px 100%;
+            color: #e0e0e0;
+            overflow: hidden; /* 防止捲動，因為我們用全螢幕佈局 */
+        }
+
+        /* 霓虹文字效果 */
+        .neon-text {
+            text-shadow: 0 0 5px #ff00de, 0 0 10px #ff00de, 0 0 20px #ff00de, 0 0 40px #ff00de;
+        }
+
+        /* 像素邊框按鈕 */
+        .pixel-btn {
+            box-shadow: inset -4px -4px 0px 0px rgba(0,0,0,0.5);
+            transition: all 0.1s;
+        }
+        .pixel-btn:active {
+            transform: translateY(2px);
+            box-shadow: inset -2px -2px 0px 0px rgba(0,0,0,0.5);
+        }
+
+        /* 側邊欄樣式 */
+        .sidebar-item:hover {
+            background-color: #4a4a6a;
+            color: #fce94f;
+            cursor: pointer;
+        }
+
+        /* CRT 螢幕掃描線效果 */
+        .crt::before {
+            content: " ";
+            display: block;
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            z-index: 2;
+            background-size: 100% 2px, 3px 100%;
+            pointer-events: none;
+        }
+
+        /* 播放器動畫 */
+        #music-player {
+            transition: height 0.3s ease, width 0.3s ease, opacity 0.3s;
+        }
+        .minimized {
+            height: 40px !important;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="h-screen flex flex-col md:flex-row crt">
+
+    <!-- 左側遊戲選單欄 -->
+    <aside class="w-full md:w-64 bg-gray-900 border-r-4 border-gray-700 flex flex-col relative z-10">
+        <!-- Logo 區域 -->
+        <div class="p-6 bg-purple-900 border-b-4 border-purple-700 text-center">
+            <i class="fas fa-ghost text-4xl text-yellow-400 mb-2 animate-bounce"></i>
+            <h1 class="text-3xl text-white neon-text">index網頁程式</h1>
+            <p class="text-purple-300 text-sm mt-1">INSERT COIN</p>
+        </div>
+
+        <!-- 選單列表 -->
+        <nav class="flex-1 overflow-y-auto p-4 space-y-4">
+            
+            <a href="https://mattsue.my.canva.site/dobble" target="_blank" class="block">
+                <div class="sidebar-item bg-gray-800 border-2 border-gray-600 p-3 rounded pixel-btn flex items-center group">
+                    <div class="w-10 h-10 bg-purple-600 text-white flex items-center justify-center text-xl mr-3 border-2 border-white">
+                        <i class="fas fa-shapes"></i>
+                    </div>
+                    <div>
+                        <div class="text-xl font-bold text-green-400 group-hover:text-yellow-300">多寶遊戲</div>
+                        <div class="text-xs text-gray-400">DOBBLE</div>
+                    </div>
+                </div>
+            </a>
+
+            <a href="https://mattsue1003.github.io/lightgame/" target="_blank" class="block">
+                <div class="sidebar-item bg-gray-800 border-2 border-gray-600 p-3 rounded pixel-btn flex items-center group">
+                    <div class="w-10 h-10 bg-yellow-600 text-white flex items-center justify-center text-xl mr-3 border-2 border-white">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <div>
+                        <div class="text-xl font-bold text-blue-400 group-hover:text-yellow-300">反應力遊戲</div>
+                        <div class="text-xs text-gray-400">SPEED RUN</div>
+                    </div>
+                </div>
+            </a>
+
+            <a href="https://mattsue1003.github.io/arrow/" target="_blank" class="block">
+                <div class="sidebar-item bg-gray-800 border-2 border-gray-600 p-3 rounded pixel-btn flex items-center group">
+                    <div class="w-10 h-10 bg-blue-600 text-white flex items-center justify-center text-xl mr-3 border-2 border-white">
+                        <i class="fas fa-location-arrow"></i>
+                    </div>
+                    <div>
+                        <div class="text-xl font-bold text-red-400 group-hover:text-yellow-300">箭頭遊戲</div>
+                        <div class="text-xs text-gray-400">ARROW KEYS</div>
+                    </div>
+                </div>
+            </a>
+
+        </nav>
+
+        <!-- 底部裝飾 -->
+        <div class="p-4 bg-gray-800 border-t-4 border-gray-700 text-center text-xs text-gray-500">
+            <p>PLAYER 1 READY</p>
+            <div class="mt-2 flex justify-center space-x-2">
+                <div class="w-3 h-3 bg-red-500 rounded-full animate-pulse"></div>
+                <div class="w-3 h-3 bg-yellow-500 rounded-full"></div>
+                <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- 右側主畫面區 -->
+    <main class="flex-1 relative bg-cover bg-center flex flex-col items-center justify-center p-8 overflow-hidden">
+        <!-- 背景動畫元素 -->
+        <div class="absolute inset-0 z-0 opacity-20 pointer-events-none">
+            <div class="absolute top-1/4 left-1/4 text-9xl text-purple-500 animate-pulse"><i class="fas fa-gamepad"></i></div>
+            <div class="absolute bottom-1/4 right-1/4 text-8xl text-blue-500 animate-bounce" style="animation-duration: 3s;"><i class="fas fa-ghost"></i></div>
+        </div>
+
+        <div class="relative z-10 text-center bg-black bg-opacity-60 p-8 border-4 border-purple-500 rounded-lg backdrop-blur-sm max-w-2xl">
+            <h2 class="text-5xl mb-6 text-yellow-400 neon-text">CHOOSE YOUR GAME</h2>
+            <p class="text-2xl text-white mb-8">
+                <span class="text-green-400">&gt;</span> 請從左側選單選擇遊戲 <span class="text-green-400">&lt;</span>
+            </p>
+            <div class="grid grid-cols-3 gap-4 text-4xl text-gray-400">
+                <i class="fas fa-arrow-left animate-pulse"></i>
+                <i class="fas fa-gamepad"></i>
+                <i class="fas fa-mouse-pointer"></i>
+            </div>
+            <p class="mt-8 text-sm text-gray-400">BACKGROUND MUSIC LOADED...</p>
+        </div>
+    </main>
+
+    <!-- 音樂播放器 (可縮小) -->
+    <div id="music-player" class="fixed bottom-0 right-4 w-80 bg-gray-800 border-t-4 border-l-4 border-r-4 border-purple-600 rounded-t-lg shadow-2xl z-50 h-64 flex flex-col">
+        <!-- 播放器標題欄 -->
+        <div class="bg-purple-700 p-2 flex justify-between items-center cursor-pointer select-none" onclick="togglePlayer()">
+            <div class="flex items-center text-white">
+                <i class="fas fa-music mr-2 animate-spin-slow"></i>
+                <span class="font-bold tracking-wider">BGM PLAYER</span>
+            </div>
+            <div class="flex space-x-2">
+                <!-- 最小化按鈕 -->
+                <button class="text-white hover:text-yellow-300 px-2" title="最小化">
+                    <i id="toggle-icon" class="fas fa-minus"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- 影片區域 -->
+        <div class="flex-1 bg-black relative">
+            <div id="youtube-player" class="w-full h-full"></div>
+            <!-- 遮罩 (防止誤觸影片連結跳轉，但允許點擊播放控制列) -->
+            <!-- 如果需要完全控制，可以使用 YouTube API -->
+        </div>
+        
+        <!-- 控制說明 -->
+        <div class="bg-gray-900 p-2 text-center text-xs text-gray-400 border-t border-gray-700">
+            <span class="text-green-400">●</span> AUTO LOOP ENABLED
+        </div>
+    </div>
+
+    <script>
+        // YouTube API 設定
+        var tag = document.createElement('script');
+        tag.src = "https://www.youtube.com/iframe_api";
+        var firstScriptTag = document.getElementsByTagName('script')[0];
+        firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+        var player;
+        function onYouTubeIframeAPIReady() {
+            player = new YT.Player('youtube-player', {
+                height: '100%',
+                width: '100%',
+                videoId: 'b5d5OmmUlPc', // 您提供的影片 ID
+                playerVars: {
+                    'playsinline': 1,
+                    'controls': 1,     // 顯示控制項
+                    'autoplay': 0,     // 不自動播放 (瀏覽器政策通常禁止無聲自動播放)
+                    'loop': 1,         // 準備循環
+                    'playlist': 'b5d5OmmUlPc' // 循環播放必需
+                },
+                events: {
+                    'onReady': onPlayerReady
+                }
+            });
+        }
+
+        function onPlayerReady(event) {
+            // 影片準備就緒
+            // 由於瀏覽器限制，通常不能自動有聲播放，需要使用者互動
+            // event.target.playVideo(); 
+        }
+
+        // 播放器縮放控制
+        let isMinimized = false;
+        const playerDiv = document.getElementById('music-player');
+        const toggleIcon = document.getElementById('toggle-icon');
+
+        function togglePlayer() {
+            if (isMinimized) {
+                // 還原 (展開)
+                playerDiv.classList.remove('minimized');
+                toggleIcon.classList.remove('fa-window-maximize');
+                toggleIcon.classList.add('fa-minus');
+                isMinimized = false;
+            } else {
+                // 最小化 (縮到下方)
+                playerDiv.classList.add('minimized');
+                toggleIcon.classList.remove('fa-minus');
+                toggleIcon.classList.add('fa-window-maximize'); // 變成長方形圖示代表還原
+                isMinimized = true;
+            }
+        }
+    </script>
+</body>
+</html>
